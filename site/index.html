@@ -491,6 +491,345 @@
       #paginaBoletins .bi-numero { font-size:15px; }
     }
 
+
+    /* Relatório de Patrulha — módulo demonstrativo */
+    .rp-secao { margin-top:34px; padding-top:26px; border-top:2px solid #45454a; }
+    .rp-cabecalho { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; }
+    .rp-cabecalho h2 { margin:0; max-width:none; font-size:25px; }
+    .rp-cabecalho p { margin-top:8px; max-width:700px; color:#aaa; font-size:13px; line-height:1.6; }
+    .rp-modal { position:fixed; inset:0; z-index:1350; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(0,0,0,.9); }
+    .rp-modal.aberto { display:flex; }
+    .rp-modal-caixa { width:min(100%,820px); max-height:93vh; overflow:auto; padding:24px; background:#101012; border:1px solid #3b3b40; border-top:3px solid var(--vermelho); box-shadow:0 20px 70px #000; }
+    .rp-modal-topo { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:18px; }
+    .rp-modal-topo h2 { margin:0; max-width:none; font-size:23px; }
+    .rp-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .rp-campo { display:block; color:#ccc; font-size:12px; font-weight:700; }
+    .rp-campo input,.rp-campo textarea { display:block; width:100%; margin-top:6px; padding:10px; border:1px solid #414146; background:#09090a; color:#fff; font:13px "Roboto Condensed",Arial,sans-serif; }
+    .rp-campo textarea { min-height:145px; resize:vertical; line-height:1.5; }
+    .rp-campo.full { grid-column:1/-1; }
+    .rp-preview { margin-top:17px; padding:18px; border:1px solid #45454a; background:#0b0b0d; }
+    .rp-preview small { display:block; margin-bottom:10px; color:#d9b4b4; font-size:10px; font-weight:900; letter-spacing:1px; }
+    .rp-preview h3 { margin:0 0 14px; text-align:center; font-size:14px; line-height:1.5; }
+    .rp-preview p { margin:10px 0; color:#ddd; font-size:12px; line-height:1.65; white-space:pre-wrap; }
+    .rp-modal-acoes { display:flex; justify-content:flex-end; gap:9px; margin-top:18px; flex-wrap:wrap; }
+    .rp-detalhe { white-space:pre-wrap; line-height:1.7; color:#ddd; font-size:13px; }
+    @media(max-width:700px) { .rp-form-grid { grid-template-columns:1fr; } .rp-campo.full { grid-column:auto; } .rp-modal-caixa { padding:17px; } .rp-cabecalho { flex-direction:column; } }
+
+    /* Página pública — Galeria mosaico + Comunicados */
+    .secao-galeria {
+      background: #050505;
+      color: #fff;
+      padding: 60px 0 40px;
+    }
+    .secao-galeria .conteudo-secao {
+      width: 1270px;
+      max-width: 94%;
+      margin: 0 auto;
+    }
+    .secao-galeria h2 {
+      max-width: none;
+      margin: 0 0 8px;
+      font-size: clamp(28px, 3vw, 42px);
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+    .secao-galeria .sub {
+      margin-bottom: 28px;
+      color: #999;
+      font-size: 15px;
+      font-weight: 400;
+    }
+    .galeria-mosaico {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 8px;
+      min-height: 420px;
+    }
+    .galeria-mosaico .galeria-item {
+      position: relative;
+      overflow: hidden;
+      background: #111;
+      cursor: pointer;
+      min-height: 180px;
+    }
+    .galeria-mosaico .galeria-item:first-child {
+      grid-row: 1 / 3;
+      min-height: 420px;
+    }
+    .galeria-mosaico .galeria-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(0.15) contrast(1.05);
+      transition: transform .4s ease, filter .3s ease;
+    }
+    .galeria-mosaico .galeria-item:hover img {
+      transform: scale(1.04);
+      filter: grayscale(0) contrast(1.08);
+    }
+    .galeria-mosaico .galeria-item .legenda {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 12px 14px;
+      background: linear-gradient(transparent, rgba(0,0,0,.8));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .galeria-mosaico .galeria-item:hover .legenda { opacity: 1; }
+    .galeria-vazia {
+      grid-column: 1 / -1;
+      padding: 60px 20px;
+      border: 1px dashed #444;
+      text-align: center;
+      color: #777;
+      font-size: 14px;
+      background: #0d0d0f;
+    }
+    @media (max-width: 900px) {
+      .galeria-mosaico {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .galeria-mosaico .galeria-item:first-child {
+        grid-row: auto;
+        grid-column: 1 / -1;
+        min-height: 280px;
+      }
+    }
+    @media (max-width: 560px) {
+      .galeria-mosaico { grid-template-columns: 1fr; }
+      .galeria-mosaico .galeria-item:first-child { grid-column: auto; min-height: 220px; }
+    }
+
+    .secao-comunicados {
+      background: #0a0a0c;
+      color: #eee;
+      padding: 50px 0 70px;
+      border-top: 1px solid #222;
+    }
+    .secao-comunicados .conteudo-secao {
+      width: 1270px;
+      max-width: 94%;
+      margin: 0 auto;
+    }
+    .secao-comunicados h2 {
+      max-width: none;
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .secao-comunicados .sub {
+      margin-bottom: 24px;
+      color: #999;
+      font-size: 14px;
+    }
+    .comunicados-lista { display: grid; gap: 12px; }
+    .comunicado-card {
+      padding: 18px 20px;
+      background: #151517;
+      border-left: 4px solid var(--vermelho);
+    }
+    .comunicado-card strong { display: block; margin-bottom: 6px; font-size: 16px; color: #fff; }
+    .comunicado-card p { margin: 0; color: #bbb; font-size: 14px; line-height: 1.5; }
+    .comunicado-card small { display: block; margin-top: 10px; color: #777; font-size: 11px; }
+    .comunicados-vazio {
+      padding: 28px;
+      border: 1px dashed #444;
+      text-align: center;
+      color: #777;
+      background: #111;
+    }
+
+    /* Resultado Operacional (página pública) */
+    .secao-resultado {
+      background: #050505;
+      color: #fff;
+      padding: 72px 0 80px;
+    }
+    .secao-resultado .conteudo-secao {
+      width: 1270px;
+      max-width: 90%;
+      margin: 0 auto;
+    }
+    .secao-resultado h2 {
+      max-width: none;
+      margin: 0 0 10px;
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -1.5px;
+      color: #fff;
+      line-height: 1;
+    }
+    .secao-resultado .sub {
+      margin-bottom: 48px;
+      color: #aaa;
+      font-size: 15px;
+      font-weight: 400;
+    }
+    .resultado-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid #333;
+    }
+    .resultado-item {
+      padding: 28px 18px 32px;
+      border-bottom: 1px solid #333;
+      border-right: 1px solid #333;
+    }
+    .resultado-item:nth-child(3n) { border-right: 0; }
+    .resultado-item small {
+      display: block;
+      margin-bottom: 12px;
+      color: #999;
+      font-size: 13px;
+      font-weight: 400;
+    }
+    .resultado-item strong {
+      display: block;
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 900;
+      line-height: 1;
+      color: #fff;
+    }
+    @media (max-width: 700px) {
+      .resultado-grid { grid-template-columns: 1fr 1fr; }
+      .resultado-item:nth-child(3n) { border-right: 1px solid #333; }
+      .resultado-item:nth-child(2n) { border-right: 0; }
+    }
+
+    /* Gestão de fotos — P5 */
+    .foto-upload-box {
+      margin: 18px 0 24px;
+      padding: 18px;
+      border: 1px dashed #555;
+      background: #151517;
+    }
+    .foto-upload-box label {
+      display: block;
+      margin-bottom: 10px;
+      color: #ccc;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .foto-upload-box input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #48484d;
+      background: #0d0d0f;
+      color: #eee;
+      font: 13px inherit;
+    }
+    .foto-upload-box input[type="text"] {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border: 1px solid #48484d;
+      background: #0d0d0f;
+      color: #fff;
+      font: 13px inherit;
+    }
+    .foto-admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .foto-admin-item {
+      position: relative;
+      border: 1px solid #3b3b40;
+      background: #121214;
+      overflow: hidden;
+    }
+    .foto-admin-item img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+    }
+    .foto-admin-item .foto-info {
+      padding: 10px;
+      font-size: 12px;
+      color: #ccc;
+    }
+    .foto-admin-item .foto-info strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #fff;
+    }
+    .foto-admin-item .btn-remover {
+      margin-top: 8px;
+      width: 100%;
+      padding: 8px;
+      border: 0;
+      background: #5a1f24;
+      color: #ffdfe1;
+      font: 900 11px inherit;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .foto-admin-item .btn-remover:hover { background: var(--vermelho); }
+
+    /* Comunicados — P5 */
+    .com-form {
+      margin: 18px 0 22px;
+      padding: 16px;
+      border: 1px solid #3b3b40;
+      background: #151517;
+    }
+    .com-form label {
+      display: block;
+      margin-bottom: 10px;
+      color: #ccc;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .com-form input, .com-form textarea {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      border: 1px solid #48484d;
+      background: #0d0d0f;
+      color: #fff;
+      font: 13px "Roboto Condensed", Arial, sans-serif;
+    }
+    .com-form textarea { min-height: 90px; resize: vertical; }
+    .com-lista-admin .bi-item { margin-top: 12px; }
+
+    /* Resultado operacional — edição no painel */
+    .ro-form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+    .ro-form-grid label {
+      display: block;
+      color: #ccc;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .ro-form-grid input {
+      width: 100%;
+      margin-top: 6px;
+      padding: 10px;
+      border: 1px solid #48484d;
+      background: #0d0d0f;
+      color: #fff;
+      font: 13px inherit;
+    }
+    @media (max-width: 700px) {
+      .ro-form-grid { grid-template-columns: 1fr 1fr; }
+    }
   </style>
 </head>
 
@@ -557,6 +896,62 @@
     <div class="faixa"></div>
   </main>
 
+  <!-- Resultado Operacional (página pública) -->
+  <section class="secao-resultado" id="secaoResultadoOperacional">
+    <div class="conteudo-secao">
+      <h2>Resultado Operacional</h2>
+      <p class="sub" id="roSubtitulo">Apreensões e produtividade consolidadas em dezembro de 2026.</p>
+      <div class="resultado-grid">
+        <div class="resultado-item">
+          <small>Drogas apreendidas</small>
+          <strong id="roDrogas">0</strong>
+        </div>
+        <div class="resultado-item">
+          <small>Armamento apreendido</small>
+          <strong id="roArmamento">0</strong>
+        </div>
+        <div class="resultado-item">
+          <small>Munição apreendida</small>
+          <strong id="roMunicao">0</strong>
+        </div>
+        <div class="resultado-item">
+          <small>Bombas apreendidas</small>
+          <strong id="roBombas">0</strong>
+        </div>
+        <div class="resultado-item">
+          <small>Outros ilícitos</small>
+          <strong id="roOutros">0</strong>
+        </div>
+        <div class="resultado-item">
+          <small>Dinheiro apreendido</small>
+          <strong id="roDinheiro">R$ 0</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galeria mosaico (página pública) -->
+  <section class="secao-galeria" id="secaoGaleria">
+    <div class="conteudo-secao">
+      <h2>Galeria do Batalhão</h2>
+      <p class="sub">Imagens institucionais do 1º BPChq – ROTA</p>
+      <div class="galeria-mosaico" id="galeriaPublica">
+        <div class="galeria-vazia">Nenhuma foto cadastrada ainda.<br>As imagens adicionadas no Portal do PM (P5 · Fotos) aparecerão aqui.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comunicados (página pública) -->
+  <section class="secao-comunicados" id="secaoComunicados">
+    <div class="conteudo-secao">
+      <h2>Comunicados</h2>
+      <p class="sub">Avisos e comunicados oficiais da unidade</p>
+      <div class="comunicados-lista" id="comunicadosPublicos">
+        <div class="comunicados-vazio">Nenhum comunicado publicado no momento.</div>
+      </div>
+    </div>
+  </section>
+
   <!-- Acesso demonstrativo: os dados digitados não são enviados nem armazenados. -->
   <section class="login-modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="tituloLogin">
     <div class="login-caixa">
@@ -595,6 +990,7 @@
         <button class="menu-link ativo" id="abrirInicio" type="button">▦ &nbsp; Painel PMESP</button>
         <button class="menu-link" id="abrirPainelPM" type="button">▤ &nbsp; Painel PM</button>
         <button class="menu-link" id="abrirBoletins" type="button">▤ &nbsp; Boletim Interno</button>
+        <button class="menu-link" id="abrirRelatorioPatrulha" type="button">▤ &nbsp; Relatório de Patrulha</button>
 
         <div class="menu-grupo">
           <button class="menu-grupo-titulo" type="button" aria-expanded="false">P1 · PESSOAL <span class="seta-menu">⌄</span></button>
@@ -738,7 +1134,31 @@
           <div class="bi-cabecalho"><div><div class="bi-breadcrumb">PUBLICAÇÕES › BOLETIM INTERNO</div><h1 class="bi-titulo">BOLETIM INTERNO</h1><p class="bi-descricao">Portarias e comunicados internos deste ambiente demonstrativo, com a listagem dos boletins cadastrados localmente.</p></div><div class="bi-contador">PUBLICAÇÕES<strong id="totalBoletins">0</strong></div></div>
           <div class="bi-acoes"><input class="bi-busca" id="buscaBoletim" type="search" placeholder="Buscar por número, responsável ou texto..."><button class="bi-botao" id="novoBoletim" type="button">＋ Novo boletim</button></div>
           <div id="listaBoletins"><div class="bi-vazio">▤<br><strong>Nenhum boletim registrado</strong><br>Os boletins criados neste ambiente demonstrativo aparecerão aqui.</div></div>
+
           <p class="painel-nota" style="margin-top:20px">Os registros ficam salvos somente neste navegador. Este módulo não publica documentos oficiais nem se conecta a sistemas da PMESP.</p>
+        </section>
+
+
+        <section id="paginaRelatorioPatrulha" data-page-view hidden>
+          <div class="bi-breadcrumb">PUBLICAÇÕES › RELATÓRIO DE PATRULHA</div>
+          <div class="rp-secao" style="margin-top:0;padding-top:0;border-top:0">
+          <section class="rp-secao" aria-labelledby="tituloRelatoriosPatrulha">
+            <div class="rp-cabecalho">
+              <div>
+                <div class="bi-breadcrumb">PUBLICAÇÕES › RELATÓRIOS OPERACIONAIS</div>
+                <h2 id="tituloRelatoriosPatrulha">RELATÓRIO DE PATRULHA</h2>
+                <p>Registro das atividades de patrulhamento, composição da equipe, viatura, horários, ocorrências e observações. Os relatórios cadastrados aparecerão nesta área.</p>
+              </div>
+              <button class="bi-botao" id="novoRelatorioPatrulha" type="button">＋ Novo relatório</button>
+            </div>
+            <div class="bi-acoes">
+              <input class="bi-busca" id="buscaRelatorioPatrulha" type="search" placeholder="Buscar por número, equipe, viatura ou ocorrência...">
+              <span class="bi-contador">RELATÓRIOS<strong id="totalRelatoriosPatrulha">0</strong></span>
+            </div>
+            <div id="listaRelatoriosPatrulha"><div class="bi-vazio">▤<br><strong>Nenhum relatório de patrulha registrado</strong><br>Os relatórios criados aparecerão aqui.</div></div>
+          </section>
+
+          </div>
         </section>
 
         <section id="paginaHierarquia" data-page-view hidden>
@@ -762,9 +1182,35 @@
           <div class="modulo-placeholder"><h3>Mapa Força</h3>Espaço reservado para quadro de efetivo por unidade, equipe ou escala. Não contém dados operacionais reais.</div>
         </section>
         <section id="paginaEstatisticas" data-page-view hidden>
-          <div class="bi-breadcrumb">P4 · LOGÍSTICA › ESTATÍSTICAS</div><h1 class="bi-titulo">ESTATÍSTICAS</h1>
-          <p class="bi-descricao">Área demonstrativa para indicadores e relatórios.</p>
-          <div class="modulo-placeholder"><h3>Estatísticas</h3>Espaço reservado para gráficos e indicadores preenchidos com dados autorizados.</div>
+          <div class="bi-breadcrumb">P4 · LOGÍSTICA › ESTATÍSTICAS</div><h1 class="bi-titulo">RESULTADO OPERACIONAL</h1>
+          <p class="bi-descricao">Atualize os números exibidos na seção “Resultado Operacional” da página principal.</p>
+          <div class="com-form">
+            <label>Subtítulo do período
+              <input type="text" id="roInputSubtitulo" placeholder="Ex.: Apreensões e produtividade consolidadas em dezembro de 2026.">
+            </label>
+            <div class="ro-form-grid">
+              <label>Drogas apreendidas
+                <input type="number" id="roInputDrogas" min="0" value="0">
+              </label>
+              <label>Armamento apreendido
+                <input type="number" id="roInputArmamento" min="0" value="0">
+              </label>
+              <label>Munição apreendida
+                <input type="number" id="roInputMunicao" min="0" value="0">
+              </label>
+              <label>Bombas apreendidas
+                <input type="number" id="roInputBombas" min="0" value="0">
+              </label>
+              <label>Outros ilícitos
+                <input type="number" id="roInputOutros" min="0" value="0">
+              </label>
+              <label>Dinheiro apreendido (R$)
+                <input type="number" id="roInputDinheiro" min="0" step="0.01" value="0">
+              </label>
+            </div>
+            <button class="bi-botao" type="button" id="btnSalvarResultado">Salvar resultado operacional</button>
+          </div>
+          <p class="painel-nota">Os valores ficam salvos neste navegador e aparecem imediatamente na página principal.</p>
         </section>
         <section id="paginaApreensoes" data-page-view hidden>
           <div class="bi-breadcrumb">P4 · LOGÍSTICA › APREENSÕES</div><h1 class="bi-titulo">APREENSÕES</h1>
@@ -772,14 +1218,43 @@
           <div class="modulo-placeholder"><h3>Apreensões</h3>Espaço reservado para registros administrativos e estatísticos, sem dados de ocorrências reais.</div>
         </section>
         <section id="paginaFotos" data-page-view hidden>
-          <div class="bi-breadcrumb">P5 · CCOMSOC › FOTOS</div><h1 class="bi-titulo">FOTOS</h1>
-          <p class="bi-descricao">Área demonstrativa de organização de imagens e galerias.</p>
-          <div class="modulo-placeholder"><h3>Fotos</h3>Espaço reservado para galerias institucionais e imagens autorizadas.</div>
+          <div class="bi-breadcrumb">P5 · CCOMSOC › FOTOS</div><h1 class="bi-titulo">FOTOS DO BATALHÃO</h1>
+          <p class="bi-descricao">Cadastre imagens institucionais. Elas aparecem na Galeria da página principal e no fundo da seção pública.</p>
+          <div class="foto-upload-box">
+            <label>Adicionar foto (somente imagens · ficam salvas neste navegador)
+              <input type="file" id="inputFotoBatalhao" accept="image/*">
+            </label>
+            <label>Legenda / título (opcional)
+              <input type="text" id="legendaFotoBatalhao" placeholder="Ex.: Guarnição em treinamento — Base Aguiar">
+            </label>
+            <button class="bi-botao" type="button" id="btnSalvarFoto" style="margin-top:12px">＋ Adicionar à galeria</button>
+          </div>
+          <div class="bi-acoes" style="margin-top:0">
+            <span class="bi-contador">FOTOS<strong id="totalFotosBatalhao">0</strong></span>
+          </div>
+          <div class="foto-admin-grid" id="listaFotosAdmin">
+            <div class="galeria-vazia" style="grid-column:1/-1;background:#151517;color:#aaa;border-color:#555">Nenhuma foto cadastrada. Selecione uma imagem acima.</div>
+          </div>
+          <p class="painel-nota" style="margin-top:20px">As fotos ficam apenas neste navegador (localStorage). Não são enviadas a nenhum servidor. Use apenas imagens autorizadas e sem dados sensíveis.</p>
         </section>
         <section id="paginaComunicados" data-page-view hidden>
           <div class="bi-breadcrumb">P5 · CCOMSOC › COMUNICADOS</div><h1 class="bi-titulo">COMUNICADOS</h1>
-          <p class="bi-descricao">Área demonstrativa para comunicados e avisos.</p>
-          <div class="modulo-placeholder"><h3>Comunicados</h3>Espaço reservado para redigir, publicar e consultar comunicados do ambiente demonstrativo.</div>
+          <p class="bi-descricao">Publique avisos que aparecerão na página principal, abaixo da Galeria do Batalhão.</p>
+          <div class="com-form">
+            <label>Título
+              <input type="text" id="comTitulo" placeholder="Ex.: Escala de serviço — semana 10">
+            </label>
+            <label>Texto do comunicado
+              <textarea id="comTexto" placeholder="Digite o conteúdo do aviso..."></textarea>
+            </label>
+            <button class="bi-botao" type="button" id="btnSalvarComunicado">Publicar comunicado</button>
+          </div>
+          <div class="bi-acoes" style="margin-top:0">
+            <span class="bi-contador">PUBLICADOS<strong id="totalComunicados">0</strong></span>
+          </div>
+          <div class="com-lista-admin" id="listaComunicadosAdmin">
+            <div class="bi-vazio">Nenhum comunicado publicado.</div>
+          </div>
         </section>
       </main>
     </div>
@@ -802,6 +1277,26 @@ Comando de Policiamento de Choque
         </div>
         <div class="bi-preview" id="previewBoletim"><small>PRÉ-VISUALIZAÇÃO · MODELO DEMONSTRATIVO</small><h3 id="previewNumero"></h3><p id="previewTexto"></p><p id="previewData"></p><p id="previewAssinatura"></p><div class="marca-demo">MODELO DEMONSTRATIVO — SEM VALIDADE OFICIAL</div></div>
         <div class="bi-modal-acoes"><button class="bi-botao secundario" id="cancelarBoletim" type="button">Cancelar</button><button class="bi-botao" type="submit">Salvar boletim</button></div>
+      </form>
+    </div>
+  </section>
+
+
+  <section class="bi-modal" id="modalRelatorioPatrulha" role="dialog" aria-modal="true" aria-labelledby="tituloModalRelatorioPatrulha">
+    <div class="bi-modal-caixa">
+      <div class="bi-modal-topo"><h2 id="tituloModalRelatorioPatrulha">NOVO RELATÓRIO DE PATRULHA</h2><button class="bi-fechar" id="fecharModalRelatorioPatrulha" type="button" aria-label="Fechar">×</button></div>
+      <form id="formRelatorioPatrulha">
+        <div class="bi-form-grid">
+          <label class="bi-campo">Data<input id="rpData" type="date" required></label>
+          <label class="bi-campo">VTR<input id="rpVtr" type="text" placeholder="Ex.: 91113" required></label>
+          <label class="bi-campo full">Equipe<input id="rpEquipe" type="text" placeholder="Ex.: 1º Ten Sergio, Sd PM Bordon, Sgt PM Flores e Cb PM Tavares" required></label>
+          <label class="bi-campo">Hora de início<input id="rpInicio" type="time" required></label>
+          <label class="bi-campo">Término<input id="rpTermino" type="time" required></label>
+          <label class="bi-campo full">Ocorrências — histórico cronológico<textarea id="rpOcorrencias" placeholder="Ex.:\nÀs 19h47 - A equipe encontrava-se em organização pela Base Aguiar.\n\nÀs 19h50 - A equipe deslocou-se com destino à área de atuação..." required></textarea></label>
+          <label class="bi-campo full">Observação<textarea id="rpObservacao" placeholder="Ex.: A viatura do Comando 10 Lota encontrava-se em manutenção."></textarea></label>
+        </div>
+        <div class="bi-preview" id="previewRelatorioPatrulha"><small>PRÉ-VISUALIZAÇÃO · RELATÓRIO DE PATRULHA</small><h3 id="rpPreviewCabecalho"></h3><p id="rpPreviewTexto"></p><div class="marca-demo">MODELO DEMONSTRATIVO — SEM VALIDADE OFICIAL</div></div>
+        <div class="bi-modal-acoes"><button class="bi-botao secundario" id="cancelarRelatorioPatrulha" type="button">Cancelar</button><button class="bi-botao" type="submit">Salvar relatório</button></div>
       </form>
     </div>
   </section>
@@ -1012,7 +1507,11 @@ Comando de Policiamento de Choque
       document.querySelectorAll(".menu-link,.menu-subitem").forEach(botao => botao.classList.remove("ativo"));
       if (botaoAtivo) botaoAtivo.classList.add("ativo");
       if (id === "paginaBoletins") renderBoletins();
+      if (id === "paginaRelatorioPatrulha") rpRender();
       if (id === "paginaPainelPM") pmSelecionarTab("situacao");
+      if (id === "paginaFotos") renderFotosAdmin();
+      if (id === "paginaComunicados") renderComunicadosAdmin();
+      if (id === "paginaEstatisticas") carregarFormResultado();
     }
 
     document.querySelectorAll(".menu-grupo-titulo").forEach(botao => {
@@ -1031,7 +1530,8 @@ Comando de Policiamento de Choque
       "estatisticas":"paginaEstatisticas",
       "apreensoes":"paginaApreensoes",
       "fotos":"paginaFotos",
-      "comunicados":"paginaComunicados"
+      "comunicados":"paginaComunicados",
+      "relatorio-patrulha":"paginaRelatorioPatrulha"
     };
     document.querySelectorAll(".menu-subitem").forEach(botao => {
       botao.addEventListener("click", () => mostrarPagina(paginasMenu[botao.dataset.pagina], botao));
@@ -1039,6 +1539,7 @@ Comando de Policiamento de Choque
     document.getElementById("abrirInicio").addEventListener("click", e => mostrarPagina("painelInicio", e.currentTarget));
     document.getElementById("abrirPainelPM").addEventListener("click", e => mostrarPagina("paginaPainelPM", e.currentTarget));
     document.getElementById("abrirBoletins").addEventListener("click", e => mostrarPagina("paginaBoletins", e.currentTarget));
+    document.getElementById("abrirRelatorioPatrulha").addEventListener("click", e => mostrarPagina("paginaRelatorioPatrulha", e.currentTarget));
     document.getElementById("novoBoletim").addEventListener("click",abrirModalBoletim);
     document.getElementById("fecharModalBoletim").addEventListener("click",()=>modalBoletim.classList.remove("aberto"));
     document.getElementById("cancelarBoletim").addEventListener("click",()=>modalBoletim.classList.remove("aberto"));
@@ -1050,6 +1551,269 @@ Comando de Policiamento de Choque
       const boletim={id:`bi-${Date.now()}-${numero.sequencia}`,sequencia:numero.sequencia,numero:numero.numero,partes,nome:usuarioDemo.nome,posto:usuarioDemo.posto,data:dataAtual(),dataISO:new Date().toISOString()};
       const itens=lerBoletins(); itens.push(boletim); gravarBoletins(itens); modalBoletim.classList.remove("aberto"); renderBoletins(document.getElementById("buscaBoletim").value);
     });
+
+
+    // Relatório de Patrulha — armazenamento local demonstrativo.
+    const rpStorageKey = "rota_demo_relatorios_patrulha_v1";
+    const rpLer = () => { try { return JSON.parse(localStorage.getItem(rpStorageKey) || "[]"); } catch (_) { return []; } };
+    const rpGravar = itens => localStorage.setItem(rpStorageKey, JSON.stringify(itens));
+    const rpHojeISO = () => { const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); };
+    const rpDataBR = iso => { if(!iso)return "—"; const [a,m,d]=iso.split("-"); return `${d}/${m}/${a}`; };
+    const rpProximoNumero = () => { const itens=rpLer(); const n=itens.reduce((m,r)=>Math.max(m,Number(r.sequencia)||0),0)+1; const ano=new Date().getFullYear(); return {sequencia:n,numero:`RP-1BPCHQ-ROTA-${String(n).padStart(3,"0")}/${ano}`}; };
+    const rpModal=document.getElementById("modalRelatorioPatrulha");
+    const rpCampos=["rpData","rpEquipe","rpVtr","rpInicio","rpTermino","rpOcorrencias","rpObservacao"];
+    const rpMeses=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+    function rpDataExtenso(iso) { if(!iso)return ""; const [a,m,d]=iso.split("-"); return `${d}${rpMeses[Number(m)-1]}${a.slice(-2)}`; }
+    function rpHora(hora) { return hora ? hora.replace(":", "h") : ""; }
+    function rpTexto(r) {
+      const cabecalho = `#          SECRETARIA DE SEGURANÇA PÚBLICA
+#                            POLÍCIA MILITAR
+#             Comando de Policiamento de Choque
+#                             1º BPChq - ROTA`;
+      const dados = `#Data: ${rpDataExtenso(r.data)}
+#Equipe: ${r.equipe}
+#VTR: ${r.vtr}
+#Hora de Início: ${rpHora(r.inicio)}
+#Término: ${rpHora(r.termino)}`;
+      return `${cabecalho}
+
+${dados}
+------------------------------------------------------------------------------------------------
+#Ocorrências: Nesta data atuamos no policiamento de ROTA, cumprindo ordem de serviço, com as seguintes novidades:
+
+${r.ocorrencias || "Sem alterações registradas."}
+------------------------------------------------------------------------------------------------
+#Observação: ${r.observacao || "Nada a observar."}`;
+    }
+    function rpAtualizarPreview() {
+      const r={data:document.getElementById("rpData").value,equipe:document.getElementById("rpEquipe").value,vtr:document.getElementById("rpVtr").value,inicio:document.getElementById("rpInicio").value,termino:document.getElementById("rpTermino").value,ocorrencias:document.getElementById("rpOcorrencias").value,observacao:document.getElementById("rpObservacao").value};
+      document.getElementById("rpPreviewCabecalho").textContent="RELATÓRIO DE PATRULHA — 1º BPChq - ROTA";
+      document.getElementById("rpPreviewTexto").textContent=rpTexto(r);
+    }
+    function rpAbrirModal() {
+      document.getElementById("formRelatorioPatrulha").reset();
+      document.getElementById("rpData").value=rpHojeISO();
+      rpAtualizarPreview();
+      rpModal.classList.add("aberto");
+    }
+    function rpRender(filtro="") {
+      const itens=rpLer().sort((a,b)=>b.sequencia-a.sequencia);
+      document.getElementById("totalRelatoriosPatrulha").textContent=itens.length;
+      const filtrados=itens.filter(r=>(r.numero+" "+r.equipe+" "+r.vtr+" "+r.ocorrencias+" "+r.observacao).toLowerCase().includes(filtro.toLowerCase()));
+      const lista=document.getElementById("listaRelatoriosPatrulha");
+      if(!filtrados.length){lista.innerHTML=`<div class="bi-vazio">▤<br><strong>${itens.length?"Nenhum resultado encontrado":"Nenhum relatório de patrulha registrado"}</strong><br>${itens.length?"Tente outra busca.":"Clique em “Novo relatório” para cadastrar."}</div>`;return;}
+      lista.innerHTML=filtrados.map(r=>`<article class="bi-item"><div class="bi-item-topo"><div class="bi-numero">${escapeHTML(r.numero)}</div><div class="bi-data">${escapeHTML(rpDataBR(r.data))} · ${escapeHTML(r.inicio)} às ${escapeHTML(r.termino)}</div></div><p><strong>Equipe:</strong> ${escapeHTML(r.equipe)}<br><strong>VTR:</strong> ${escapeHTML(r.vtr)}</p><div class="bi-item-acoes"><button class="bi-botao secundario" type="button" data-rp-ver="${escapeHTML(r.id)}">Visualizar</button></div></article>`).join("");
+      lista.querySelectorAll("[data-rp-ver]").forEach(btn=>btn.addEventListener("click",()=>rpVisualizar(btn.dataset.rpVer)));
+    }
+    function rpVisualizar(id) {
+      const r=rpLer().find(x=>x.id===id); if(!r)return;
+      const win=window.open("","_blank"); if(!win){alert("Permita a abertura de nova janela para visualizar o relatório.");return;}
+      win.document.write(`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Relatório de Patrulha</title><body style="font:15px Arial;max-width:850px;margin:35px auto;line-height:1.65;color:#111;padding:20px"><div style="border:2px dashed #a22;padding:8px;text-align:center;color:#a22;font-weight:bold">MODELO DEMONSTRATIVO — SEM VALIDADE OFICIAL</div><pre style="white-space:pre-wrap;font:15px Arial">${escapeHTML(rpTexto(r))}</pre><p style="text-align:center;color:#a22;font-weight:bold">MODELO DEMONSTRATIVO — SEM VALIDADE OFICIAL</p><button onclick="window.print()">Imprimir / Salvar em PDF</button></body></html>`);
+      win.document.close();
+    }
+    document.getElementById("novoRelatorioPatrulha").addEventListener("click",rpAbrirModal);
+    document.getElementById("fecharModalRelatorioPatrulha").addEventListener("click",()=>rpModal.classList.remove("aberto"));
+    document.getElementById("cancelarRelatorioPatrulha").addEventListener("click",()=>rpModal.classList.remove("aberto"));
+    rpModal.addEventListener("click",e=>{if(e.target===rpModal)rpModal.classList.remove("aberto");});
+    rpCampos.forEach(id=>document.getElementById(id).addEventListener("input",rpAtualizarPreview));
+    document.getElementById("buscaRelatorioPatrulha").addEventListener("input",e=>rpRender(e.target.value));
+    document.getElementById("formRelatorioPatrulha").addEventListener("submit",e=>{
+      e.preventDefault();
+      const r={id:`rp-${Date.now()}`,...Object.fromEntries(rpCampos.map(id=>[({rpData:"data",rpEquipe:"equipe",rpVtr:"vtr",rpInicio:"inicio",rpTermino:"termino",rpOcorrencias:"ocorrencias",rpObservacao:"observacao"})[id],document.getElementById(id).value.trim()]))};
+      const n=rpProximoNumero(); r.numero=n.numero; r.sequencia=n.sequencia; r.registradoPor=usuarioDemo.nome||"Usuário demonstrativo";
+      const itens=rpLer(); itens.push(r); rpGravar(itens); rpModal.classList.remove("aberto"); rpRender(document.getElementById("buscaRelatorioPatrulha").value);
+    });
+
+    // ——— Resultado Operacional ———
+    const roStorageKey = "rota_demo_resultado_operacional_v1";
+    const roPadrao = {
+      subtitulo: "Apreensões e produtividade consolidadas em dezembro de 2026.",
+      drogas: 0, armamento: 0, municao: 0, bombas: 0, outros: 0, dinheiro: 0
+    };
+    const roLer = () => {
+      try { return { ...roPadrao, ...JSON.parse(localStorage.getItem(roStorageKey) || "{}") }; }
+      catch (_) { return { ...roPadrao }; }
+    };
+    const roGravar = dados => localStorage.setItem(roStorageKey, JSON.stringify(dados));
+    function formatarDinheiro(v) {
+      const n = Number(v) || 0;
+      return "R$ " + n.toLocaleString("pt-BR", { minimumFractionDigits: n % 1 === 0 ? 0 : 2, maximumFractionDigits: 2 });
+    }
+    function renderResultadoPublico() {
+      const d = roLer();
+      document.getElementById("roSubtitulo").textContent = d.subtitulo || roPadrao.subtitulo;
+      document.getElementById("roDrogas").textContent = String(d.drogas ?? 0);
+      document.getElementById("roArmamento").textContent = String(d.armamento ?? 0);
+      document.getElementById("roMunicao").textContent = String(d.municao ?? 0);
+      document.getElementById("roBombas").textContent = String(d.bombas ?? 0);
+      document.getElementById("roOutros").textContent = String(d.outros ?? 0);
+      document.getElementById("roDinheiro").textContent = formatarDinheiro(d.dinheiro);
+    }
+    function carregarFormResultado() {
+      const d = roLer();
+      document.getElementById("roInputSubtitulo").value = d.subtitulo || "";
+      document.getElementById("roInputDrogas").value = d.drogas ?? 0;
+      document.getElementById("roInputArmamento").value = d.armamento ?? 0;
+      document.getElementById("roInputMunicao").value = d.municao ?? 0;
+      document.getElementById("roInputBombas").value = d.bombas ?? 0;
+      document.getElementById("roInputOutros").value = d.outros ?? 0;
+      document.getElementById("roInputDinheiro").value = d.dinheiro ?? 0;
+    }
+    document.getElementById("btnSalvarResultado").addEventListener("click", () => {
+      const dados = {
+        subtitulo: document.getElementById("roInputSubtitulo").value.trim() || roPadrao.subtitulo,
+        drogas: Number(document.getElementById("roInputDrogas").value) || 0,
+        armamento: Number(document.getElementById("roInputArmamento").value) || 0,
+        municao: Number(document.getElementById("roInputMunicao").value) || 0,
+        bombas: Number(document.getElementById("roInputBombas").value) || 0,
+        outros: Number(document.getElementById("roInputOutros").value) || 0,
+        dinheiro: Number(document.getElementById("roInputDinheiro").value) || 0
+      };
+      roGravar(dados);
+      renderResultadoPublico();
+      alert("Resultado operacional atualizado na página principal.");
+    });
+
+    // ——— Fotos do Batalhão (P5) ———
+    const fotoStorageKey = "rota_demo_fotos_batalhao_v1";
+    const fotoLer = () => { try { return JSON.parse(localStorage.getItem(fotoStorageKey) || "[]"); } catch (_) { return []; } };
+    const fotoGravar = itens => localStorage.setItem(fotoStorageKey, JSON.stringify(itens));
+    let fotoFundoIdx = 0;
+    let fotoFundoTimer = null;
+
+    function renderGaleriaPublica() {
+      const fotos = fotoLer();
+      const grid = document.getElementById("galeriaPublica");
+      if (!fotos.length) {
+        grid.innerHTML = `<div class="galeria-vazia">Nenhuma foto cadastrada ainda.<br>As imagens adicionadas no Portal do PM (P5 · Fotos) aparecerão aqui.</div>`;
+        return;
+      }
+      // Mosaico: primeira foto em destaque (coluna esquerda), demais na grade
+      grid.innerHTML = fotos.map(f => `
+        <article class="galeria-item">
+          <img src="${f.dataUrl}" alt="${escapeHTML(f.legenda || "Foto do batalhão")}" loading="lazy">
+          ${f.legenda ? `<div class="legenda">${escapeHTML(f.legenda)}</div>` : ""}
+        </article>`).join("");
+    }
+
+    function renderFotosAdmin() {
+      const fotos = fotoLer();
+      document.getElementById("totalFotosBatalhao").textContent = fotos.length;
+      const lista = document.getElementById("listaFotosAdmin");
+      if (!fotos.length) {
+        lista.innerHTML = `<div class="galeria-vazia" style="grid-column:1/-1;background:#151517;color:#aaa;border-color:#555">Nenhuma foto cadastrada. Selecione uma imagem acima.</div>`;
+        return;
+      }
+      lista.innerHTML = fotos.map(f => `
+        <article class="foto-admin-item">
+          <img src="${f.dataUrl}" alt="">
+          <div class="foto-info">
+            <strong>${escapeHTML(f.legenda || "Sem legenda")}</strong>
+            <span>${new Date(f.criadoEm).toLocaleDateString("pt-BR")}</span>
+            <button class="btn-remover" type="button" data-foto-id="${f.id}">Remover</button>
+          </div>
+        </article>`).join("");
+      lista.querySelectorAll("[data-foto-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!confirm("Remover esta foto da galeria?")) return;
+          const itens = fotoLer().filter(x => x.id !== btn.dataset.fotoId);
+          fotoGravar(itens);
+          renderFotosAdmin();
+          renderGaleriaPublica();
+        });
+      });
+    }
+
+    document.getElementById("btnSalvarFoto").addEventListener("click", () => {
+      const input = document.getElementById("inputFotoBatalhao");
+      const legenda = document.getElementById("legendaFotoBatalhao").value.trim();
+      const arquivo = input.files && input.files[0];
+      if (!arquivo) { alert("Selecione uma imagem primeiro."); return; }
+      if (!arquivo.type.startsWith("image/")) { alert("O arquivo precisa ser uma imagem."); return; }
+      if (arquivo.size > 4 * 1024 * 1024) { alert("Imagem muito grande. Use arquivos de até 4 MB."); return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const fotos = fotoLer();
+        fotos.push({ id: `foto-${Date.now()}`, dataUrl: reader.result, legenda, criadoEm: new Date().toISOString() });
+        try { fotoGravar(fotos); }
+        catch (err) { alert("Não foi possível salvar (espaço do navegador esgotado). Remova fotos antigas ou use imagens menores."); return; }
+        input.value = "";
+        document.getElementById("legendaFotoBatalhao").value = "";
+        renderFotosAdmin();
+        renderGaleriaPublica();
+        alert("Foto adicionada à galeria.");
+      };
+      reader.readAsDataURL(arquivo);
+    });
+
+    // ——— Comunicados (P5) ———
+    const comStorageKey = "rota_demo_comunicados_v1";
+    const comLer = () => { try { return JSON.parse(localStorage.getItem(comStorageKey) || "[]"); } catch (_) { return []; } };
+    const comGravar = itens => localStorage.setItem(comStorageKey, JSON.stringify(itens));
+
+    function renderComunicadosPublicos() {
+      const itens = comLer().sort((a, b) => new Date(b.criadoEm) - new Date(a.criadoEm));
+      const box = document.getElementById("comunicadosPublicos");
+      if (!itens.length) {
+        box.innerHTML = `<div class="comunicados-vazio">Nenhum comunicado publicado no momento.</div>`;
+        return;
+      }
+      box.innerHTML = itens.map(c => `
+        <article class="comunicado-card">
+          <strong>${escapeHTML(c.titulo)}</strong>
+          <p>${escapeHTML(c.texto)}</p>
+          <small>${new Date(c.criadoEm).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })}</small>
+        </article>`).join("");
+    }
+
+    function renderComunicadosAdmin() {
+      const itens = comLer().sort((a, b) => new Date(b.criadoEm) - new Date(a.criadoEm));
+      document.getElementById("totalComunicados").textContent = itens.length;
+      const lista = document.getElementById("listaComunicadosAdmin");
+      if (!itens.length) {
+        lista.innerHTML = `<div class="bi-vazio">Nenhum comunicado publicado.</div>`;
+        return;
+      }
+      lista.innerHTML = itens.map(c => `
+        <article class="bi-item">
+          <div class="bi-item-topo">
+            <div class="bi-numero">${escapeHTML(c.titulo)}</div>
+            <div class="bi-data">${new Date(c.criadoEm).toLocaleDateString("pt-BR")}</div>
+          </div>
+          <p>${escapeHTML(c.texto)}</p>
+          <div class="bi-item-acoes">
+            <button class="bi-botao secundario" type="button" data-com-id="${c.id}">Remover</button>
+          </div>
+        </article>`).join("");
+      lista.querySelectorAll("[data-com-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (!confirm("Remover este comunicado?")) return;
+          const restantes = comLer().filter(x => x.id !== btn.dataset.comId);
+          comGravar(restantes);
+          renderComunicadosAdmin();
+          renderComunicadosPublicos();
+        });
+      });
+    }
+
+    document.getElementById("btnSalvarComunicado").addEventListener("click", () => {
+      const titulo = document.getElementById("comTitulo").value.trim();
+      const texto = document.getElementById("comTexto").value.trim();
+      if (!titulo || !texto) { alert("Preencha título e texto."); return; }
+      const itens = comLer();
+      itens.push({ id: `com-${Date.now()}`, titulo, texto, criadoEm: new Date().toISOString() });
+      comGravar(itens);
+      document.getElementById("comTitulo").value = "";
+      document.getElementById("comTexto").value = "";
+      renderComunicadosAdmin();
+      renderComunicadosPublicos();
+      alert("Comunicado publicado na página principal.");
+    });
+
+    // Inicializa seções públicas
+    renderResultadoPublico();
+    renderGaleriaPublica();
+    renderComunicadosPublicos();
 
     const menuInstitucional = document.getElementById("menuInstitucional");
     const botaoInstitucional = menuInstitucional.querySelector("button");
